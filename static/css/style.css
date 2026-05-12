@@ -1,0 +1,458 @@
+:root{
+  --yellow:#FFCC00;
+  --dark:#111214;
+  --muted:#9aa0a6;
+}
+/* change theme-dark background to a soft light-yellow (for a brighter app background) */
+/* soften the light-yellow background to reduce brightness */
+/* deepen the light-yellow theme to be slightly darker/warmer */
+body.theme-dark{background:linear-gradient(180deg,#f3e6b8 0%, #ecd99f 100%);color:#111;font-family:Inter,Segoe UI,Arial,Helvetica,sans-serif}
+/* Passenger mode: white background, keep yellow accents and black text */
+/* Soft light-yellow passenger background while keeping brand accents */
+body.passenger{background:linear-gradient(180deg,#fffbe6 0%, #fff4cc 100%);color:#111;font-family:Inter,Segoe UI,Arial,Helvetica,sans-serif}
+body.passenger .container{background:#fffef6;border:1px solid rgba(0,0,0,0.04);box-shadow:0 8px 30px rgba(16,24,40,0.06);color:#111}
+/* Use !important to ensure passenger-mode cards override other rules and inline backgrounds */
+body.passenger .card{background:#ffffff !important;border:1px solid rgba(0,0,0,0.06) !important;color:#111 !important}
+
+/* passenger-mode success banners: light green background for readability */
+body.passenger .flash.success{background:#dcfce7 !important;color:#065f46 !important;padding:12px;border-radius:8px}
+body.passenger h1, body.passenger h2, body.passenger h3{color:var(--yellow)}
+body.passenger .kicker{color:#6b7280}
+body.passenger input, body.passenger select, body.passenger textarea{background:#fff;color:#111;border:1px solid rgba(0,0,0,0.08)}
+body.passenger .btn{color:#111;border:1px solid rgba(0,0,0,0.08);background:transparent}
+body.passenger .btn.primary{background:var(--yellow);color:#111}
+body.passenger .big-cta{background:#111827;color:#fff}
+body.passenger .fare-box{background:rgba(255,204,0,0.06);color:var(--yellow)}
+
+/* Ensure dark access/help menu is readable in passenger (white) pages */
+body.passenger .access-menu,
+body.passenger .help-modal .help-inner{
+  background:#071428; /* dark panel */
+  color:#f8fafc; /* light text */
+  border:1px solid rgba(255,255,255,0.06);
+}
+body.passenger .access-menu .btn,
+body.passenger .help-modal .help-inner .btn{
+  color:#fff; /* buttons inside the dark panel should be light */
+  border-color: rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.03);
+}
+body.passenger .access-menu .btn.ghost,
+body.passenger .help-modal .help-inner .btn.ghost{
+  background: rgba(255,255,255,0.02);
+}
+/* make selects inside the panel readable */
+body.passenger .access-menu select,
+body.passenger .help-modal .help-inner select{
+  background:#fff;color:#111;border-radius:10px;padding:10px;border:1px solid rgba(0,0,0,0.08)
+}
+
+/* Slightly increase modal padding/contrast for visibility */
+body.passenger .help-modal .help-inner{padding:22px;border-radius:12px}
+
+.container{max-width:1280px;margin:20px auto;padding:20px;background:#ffffff;border-radius:8px;box-shadow:0 6px 18px rgba(16,24,40,0.06);border:1px solid rgba(0,0,0,0.06)}
+
+/* Centered auth card for auth pages only: constrained width, vertically centered */
+.auth-page .container{
+  max-width:1100px;
+  width:calc(100% - 80px);
+  min-height: calc(100vh - 80px);
+  margin:40px auto;
+  padding:40px;
+  border-radius:12px;
+  box-shadow:0 12px 40px rgba(0,0,0,0.06);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:28px;
+  background:#fff2d6; /* warmer, slightly darker surface for auth */
+  color:#111;
+}
+
+/* Ensure auth layout fills container nicely */
+.auth-shell{width:100%;max-width:1000px;margin:0;padding:0;display:flex;gap:20px;align-items:center}
+.auth-card{border-radius:12px;flex:0 0 460px}
+.auth-hero{border-radius:12px;flex:1;padding:36px}
+.logo{height:56px;width:auto;max-width:100%}
+h1,h2,h3{color:var(--yellow);margin:6px 0}
+
+/* Ensure headings inside main containers are high-contrast and visible */
+.container h1, .container h2, .container h3{
+  color:#0b1220 !important;
+  text-shadow: none;
+}
+
+/* keep auth card headings bright on dark background */
+.auth-card h1, .auth-card h2, .auth-card h3{color:#fff !important}
+
+/* Specific helper for verification/title banners */
+.verify-title{font-size:36px;font-weight:800;color:#0b1220;text-align:center;padding:24px 0}
+.card{background:#fff6e8;border:1px solid rgba(0,0,0,0.06);padding:14px;border-radius:10px;margin:12px 0;color:#111}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.col{flex:1;min-width:220px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;background:transparent;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,0.06);cursor:pointer;font-weight:600;transition:all 180ms ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,0.45)}
+.btn:focus{outline:3px solid rgba(255,204,0,0.15);outline-offset:3px}
+.btn.primary{background:var(--yellow);color:#111;border:none;box-shadow:0 8px 24px rgba(255,204,0,0.16)}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+
+/* Icon-only buttons */
+.icon-btn{display:inline-grid;place-items:center;width:40px;height:40px;padding:0;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.04)}
+.icon-btn:hover{background:rgba(255,255,255,0.04);transform:none}
+.btn .icon{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px}
+input,select{display:block;width:100%;padding:10px;margin:8px 0;border-radius:8px;border:1px solid rgba(0,0,0,0.08);background:#fff6e8;color:#111}
+.muted{color:var(--muted)}
+.flash{padding:8px;border-radius:6px;margin:8px 0}
+.flash.success{background:#153b12}
+.flash.danger{background:#4b0f0f}
+.flash.warning{background:#554200}
+.map-container{border-radius:8px;overflow:hidden}
+.fare-box{background:rgba(255,204,0,0.06);padding:10px;border-radius:8px;color:var(--yellow);font-weight:700}
+.small{font-size:0.9rem}
+.control-row{display:flex;gap:8px;align-items:center}
+.kicker{color:var(--muted);font-size:0.9rem}
+/* Booking panel layout like provided design */
+.booking-layout{display:flex;gap:20px}
+.booking-map{flex:1;min-height:620px}
+.booking-panel{width:420px}
+.vehicle-cards{display:flex;gap:12px}
+.vehicle-card{flex:1;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.06);background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);text-align:center;cursor:pointer;transition:all 160ms ease}
+.vehicle-card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(0,0,0,0.5)}
+.vehicle-card.selected{box-shadow:0 16px 40px rgba(0,0,0,0.5);border-color:var(--yellow);background:linear-gradient(180deg, rgba(255,204,0,0.06), rgba(255,204,0,0.02))}
+
+/* Service selection cards */
+.service-cards{display:flex;gap:12px}
+.service-card{flex:1;padding:16px;border-radius:12px;border:1px solid rgba(0,0,0,0.06);background:#fff;text-align:center;cursor:pointer;transition:all 160ms ease;color:#0b1220}
+.service-card .muted{color:var(--muted)}
+.service-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,0.08)}
+.service-card.selected{box-shadow:0 18px 36px rgba(0,0,0,0.08);border-color:var(--yellow);background:linear-gradient(180deg, rgba(255,204,0,0.04), rgba(255,204,0,0.02))}
+
+/* Driver dashboard: stat cards and layout to match driver view mock */
+.driver-stats{display:flex;gap:16px;flex-wrap:wrap;align-items:stretch;margin-bottom:6px}
+.driver-stats .col.card{padding:18px;min-width:160px;flex:1;border-radius:10px;background:#fff;border:1px solid rgba(0,0,0,0.06);display:flex;flex-direction:column;justify-content:center;box-shadow:0 6px 18px rgba(16,24,40,0.04);text-align:left}
+.driver-stats .col.card .small.muted{margin-bottom:8px;color:var(--muted)}
+.driver-stats .col.card .stat-value{font-size:28px;font-weight:800;color:#0b1220}
+
+/* Ensure the stat tiles stay in a single row on wide screens */
+@media(min-width:1100px){
+  .driver-stats{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;align-items:stretch}
+  .driver-stats .col.card{text-align:left;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+  .driver-stats .col.card .small.muted{font-size:0.9rem}
+  .driver-stats .col.card .stat-value{font-size:28px}
+}
+
+/* soft pastel accents for the primary stat tiles */
+.driver-stats .col.card:nth-child(1){background:#eef6ff;border-color:#cfe8ff}
+.driver-stats .col.card:nth-child(2){background:#ecfff2;border-color:#c6f7d7}
+.driver-stats .col.card:nth-child(3){background:#fffbec;border-color:#fde9b8}
+.driver-stats .col.card:nth-child(4){background:#fff2f6;border-color:#ffd4e0}
+.driver-stats .col.card:nth-child(5),
+.driver-stats .col.card:nth-child(6){background:#ffffff;border-color:rgba(0,0,0,0.06)}
+
+/* Map and sidebar sizing to match layout proportions */
+.booking-map.map-container{padding:14px;background:#eef3f7;border-radius:10px;border:1px solid rgba(0,0,0,0.04)}
+.booking-map #map_driver{height:520px;width:100%;border-radius:8px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.6)}
+
+/* subtle watermark when map has no markers */
+.map-empty{display:flex;align-items:center;justify-content:center;height:100%;color:#94a3b8;font-weight:700}
+
+/* Right-hand requests panel look and feel to match screenshot */
+aside .card{background:#fff;border:1px solid rgba(0,0,0,0.06);box-shadow:none;padding:14px}
+aside .card h3.kicker{margin:0 0 12px 0;font-size:14px;color:#111}
+.request-item{border:1px solid rgba(0,0,0,0.06);padding:12px;border-radius:10px;margin-bottom:12px;background:linear-gradient(180deg,#ffffff,#fbfbfb);display:flex;flex-direction:column;gap:8px}
+.request-item .meta{display:flex;justify-content:space-between;align-items:center}
+.request-item .meta strong{font-size:14px}
+.request-item .meta .distance{font-size:13px;color:#6b7280}
+.request-item .locations{font-size:13px;color:#374151}
+.request-item .locations .label{color:#6b7280;font-weight:600;margin-right:6px}
+.request-item .actions{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:6px}
+.request-item .actions .left{flex:1}
+.request-item .actions .right{flex:0 0 160px;display:flex;justify-content:flex-end}
+
+/* Accept / decline visual treatment */
+.btn.accept{background:#1976D2;color:#fff;border:none;padding:10px 16px;border-radius:24px;font-weight:800}
+.btn.accept.green{background:#10B981}
+.btn.decline{background:#fff;color:#374151;border:1px solid rgba(0,0,0,0.06);padding:10px 14px;border-radius:12px}
+
+/* Make stat tiles taller and match spacing in screenshot */
+.driver-stats{gap:18px}
+.driver-stats .col.card{padding:18px 20px;min-width:170px;flex:1;display:flex;flex-direction:column;justify-content:center}
+.driver-stats .col.card .stat-value{font-size:30px}
+
+/* Top-right online pill and avatar spacing */
+.topbar-right{display:flex;gap:14px;align-items:center}
+.topbar .btn{padding:8px 16px;border-radius:20px}
+.driver-badge{display:flex;flex-direction:row;align-items:center;gap:10px}
+.driver-badge .small.muted{font-size:13px}
+
+@media(max-width:980px){
+  .booking-map.map-container{min-height:360px}
+  .booking-map #map_driver{height:380px}
+}
+
+/* Nearby requests / right column cards: white panels with subtle border */
+aside .card{background:#fff;border:1px solid rgba(0,0,0,0.06);box-shadow:none}
+aside .card .kicker{margin-bottom:8px}
+aside .card div[style*="border:1px solid"], aside .card > div > div{background:linear-gradient(180deg,#ffffff,#fbfbfb);border-radius:8px}
+
+@media(max-width:980px){
+  .driver-stats .col.card{min-width:140px}
+  .booking-map.map-container{min-height:360px}
+  .booking-map #map_driver{height:380px}
+}
+
+/* Topbar header for driver view */
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-radius:6px;background:#0f1724;color:#fff;margin:-20px -20px 12px -20px;border-top:6px solid #FF6A00}
+.topbar .logo{height:36px}
+.topbar-left{display:flex;gap:12px;align-items:center}
+.topbar-left h2{margin:0;color:#fff;font-size:18px}
+.topbar-right{display:flex;gap:12px;align-items:center}
+.driver-badge{display:flex;flex-direction:column;align-items:flex-end;font-size:0.85rem}
+.avatar{width:36px;height:36px;border-radius:50%;background:#F59E0B;border:3px solid #0f1724;box-shadow:0 6px 18px rgba(0,0,0,0.2)}
+
+/* delta badge */
+.delta{display:inline-block;margin-left:8px;padding:4px 8px;border-radius:999px;font-weight:700;font-size:0.8rem}
+.delta.positive{background:#DFF7E6;color:#0F5132}
+.delta.negative{background:#FFEFEF;color:#6B1111}
+
+/* Nearby request card buttons */
+.btn.accept{background:#10B981;color:#fff;border:none;padding:10px 14px;border-radius:8px}
+.btn.decline{background:transparent;border:1px solid rgba(0,0,0,0.06);color:#374151;padding:10px 14px;border-radius:8px}
+
+/* Right column small cards inside aside */
+aside .card .request-item{border:1px solid rgba(0,0,0,0.06);padding:12px;border-radius:8px;margin-bottom:12px;background:linear-gradient(180deg,#fff,#fbfbfb)}
+.request-item .small.muted{color:#6b7280}
+
+.price{font-weight:700;color:var(--yellow)}
+.big-cta{display:block;width:100%;padding:14px;border-radius:10px;background:#1976D2;color:#fff;text-align:center;font-size:1.05rem;border:none;cursor:pointer}
+.payment-row{display:flex;gap:8px}
+.promo-input{flex:1}
+@media(max-width:720px){.row{flex-direction:column}}
+
+/* Login / Auth hero styles */
+.auth-shell{display:flex;gap:20px;align-items:stretch;min-height:420px}
+.auth-hero{flex:1;background:linear-gradient(135deg,#071428 0%, #041027 100%);border-radius:12px;padding:28px;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,0.02)}
+.auth-hero h2{color:var(--yellow);font-size:34px;margin:0 0 8px}
+.auth-hero p{max-width:360px;text-align:center;color:#e6eef8;line-height:1.6;font-size:18px;font-weight:600;text-shadow:0 1px 0 rgba(0,0,0,0.35)}
+.auth-hero .hero-illustration{width:100%;max-width:320px;margin-top:18px;filter:contrast(1.05) saturate(1.1)}
+.auth-card{width:420px;padding:24px;border-radius:12px;background:linear-gradient(180deg,#0f1114 0%, #121217 40%);box-shadow:0 8px 30px rgba(0,0,0,0.45)}
+.auth-card form input{margin-bottom:10px}
+.auth-hero .hero-illustration{width:100%;max-width:320px;margin-top:14px}
+.auth-hero .cta-small{margin-top:16px}
+
+/* Improve login form label visibility on light backgrounds */
+.auth-card label{
+  display:block;
+  background:none;
+  color:#fff; /* ensure label text is visible on dark container */
+  padding:0 6px 6px 0;
+  border-radius:0;
+  font-weight:700;
+  font-size:14px;
+  margin-top:12px;
+}
+.auth-card input{border-radius:8px;padding:10px;font-size:16px;background:#fffef6;color:#111;border:1px solid rgba(0,0,0,0.08)}
+.auth-card .btn.primary{padding:10px 14px;border-radius:10px;font-size:16px}
+/* ensure register link and paragraph are visible on light surfaces */
+.auth-card p{color:#fff;margin-top:12px}
+.auth-card a{color:var(--yellow);text-decoration:underline}
+.auth-card a:hover{color:#ffb400; text-decoration:underline; cursor:pointer; transition: color 120ms ease}
+.auth-card a:focus{outline:3px solid rgba(255,204,0,0.28); outline-offset:3px; color:#ffb400}
+
+/* Top centered slogan for auth pages */
+/* Top slogan --- refined, professional, and transparent */
+.top-slogan{
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 30px;
+  background: transparent; /* fully transparent */
+  padding: 0 6px;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 60;
+  border: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.6px;
+}
+
+/* Gradient text using background-clip */
+.top-slogan .slogan-word{
+  /* Single solid accent color on mostly dark text for good contrast */
+  color: #111; /* dark text to be readable on light header */
+  background: none;
+  transition: transform 320ms cubic-bezier(.2,.9,.2,1), opacity 260ms ease;
+  display: inline-block;
+  transform: translateY(8px);
+  opacity: 0;
+  position: relative;
+}
+
+/* small colored underline to give a touch of brand color without full gradients */
+.top-slogan .slogan-word::after{
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -8px;
+  width: 60%;
+  height: 4px;
+  background: var(--accent-color, #FFCC00);
+  border-radius: 4px;
+  opacity: 0.95;
+  transition: transform 220ms ease, opacity 200ms ease;
+}
+
+/* entrance: staggered fade/slide for each word */
+.top-slogan.enter .slogan-word{transform: translateY(0); opacity: 1}
+.top-slogan.enter .slogan-word:nth-child(1){transition-delay:80ms}
+.top-slogan.enter .slogan-word:nth-child(2){transition-delay:160ms}
+.top-slogan.enter .slogan-word:nth-child(3){transition-delay:240ms}
+
+/* Subtle floating animation */
+/* gentle gradient shift for a touch of life */
+.top-slogan.animated .slogan-word{animation: gradientShift 8s linear infinite}
+@keyframes gradientShift{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.top-slogan:hover .slogan-word{transform: translateY(-6px);}
+.top-slogan:focus{outline:3px solid rgba(255,196,0,0.16);outline-offset:6px}
+
+/* Different theme classes that alternate gradient palettes */
+.slogan-theme-1 .slogan-word{background: linear-gradient(90deg,#FFD43B,#FFB020,#EAB308)}
+.slogan-theme-2 .slogan-word{background: linear-gradient(90deg,#60A5FA,#7C3AED,#8B5CF6)}
+.slogan-theme-3 .slogan-word{background: linear-gradient(90deg,#34D399,#10B981,#059669)}
+
+@media(max-width:880px){
+  .top-slogan{font-size:20px;top:14px;gap:8px}
+}
+
+/* (auth-page transparency removed) */
+
+/* Admin sidebar layout */
+.admin-shell{display:flex;min-height:720px}
+.admin-sidebar{width:220px;background:#0f1724;color:#fff;padding:24px;border-radius:12px 0 0 12px}
+.admin-sidebar h2{color:#fff;margin:8px 0}
+.admin-nav{margin-top:24px}
+.admin-nav a{display:block;color:rgba(255,255,255,0.8);padding:10px;border-radius:8px;text-decoration:none;margin-bottom:6px}
+.admin-main{flex:1;padding:24px}
+.metric-cards{display:flex;gap:12px;flex-wrap:wrap}
+.metric{flex:1;min-width:160px;padding:14px;border-radius:10px;background:#fff;color:#111}
+.chart-card{height:220px;border-radius:10px;background:#fff;padding:12px}
+.recent-list{background:#fff;padding:12px;border-radius:10px}
+.quick-actions{display:flex;gap:12px;flex-wrap:wrap}
+.quick-actions .btn{padding:12px 20px;border-radius:8px}
+.card .quick-actions .btn{background:#fff;color:#0b1220;border:1px solid rgba(0,0,0,0.06);box-shadow:none}
+.card .quick-actions .btn:hover{transform:none}
+
+/* Admin top area: make logout visible at top-right */
+.admin-top{margin-bottom:10px}
+.admin-top .btn{padding:8px 14px;border-radius:18px}
+
+/* Ensure quick action verify button stands out */
+.quick-actions .btn:first-child{border:2px solid rgba(0,0,0,0.06);background:#fff;color:#0b1220;font-weight:700}
+
+/* Passenger hamburger menu */
+.hamburger{display:inline-grid;place-items:center;width:44px;height:36px;padding:6px;border-radius:8px;background:transparent;border:1px solid rgba(0,0,0,0.06);cursor:pointer}
+.hamburger span{display:block;width:18px;height:2px;background:#0b1220;margin:3px 0;border-radius:2px;transition:all 180ms ease}
+.passenger-menu{position:fixed;left:18px;top:72px;width:300px;max-width:85%;background:#fff;border-radius:10px;box-shadow:0 20px 40px rgba(2,6,23,0.2);z-index:1300;transform:translateX(-14px) translateY(0);opacity:0;visibility:hidden;transition:all 220ms ease}
+.passenger-menu .menu-inner{display:flex;flex-direction:column;padding:14px}
+.passenger-menu .menu-item{display:block;padding:12px 14px;border-radius:8px;color:#0b1220;text-decoration:none;margin-bottom:8px;border:1px solid rgba(0,0,0,0.04);background:linear-gradient(180deg,#fff,#fbfbfb)}
+.passenger-menu .menu-item:hover{background:#f1f5f9}
+
+.passenger-menu.open{transform:translateX(0) translateY(0);opacity:1;visibility:visible}
+.menu-overlay{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,0.22);z-index:1200;display:none;pointer-events:none}
+.menu-overlay.visible{display:block;pointer-events:auto}
+
+@media(max-width:720px){
+  .passenger-menu{left:8px;right:auto;top:56px;width:calc(100% - 16px)}
+}
+
+/* Smaller analytics chart container to reduce visual dominance */
+.analytics-chart{width:640px;max-width:80%;height:220px;margin:8px 0;border-radius:8px;background:#fff;padding:8px}
+.analytics-chart canvas{width:100% !important;height:100% !important;display:block}
+
+/* Accessibility / color-blind high-contrast mode */
+.color-blind{filter: contrast(1.2) saturate(0.8);} 
+.color-blind .btn.primary{background:#FFD43B}
+
+/* High contrast mode for visually impaired users */
+.high-contrast{
+  background:#000 !important;
+  color:#fff !important;
+  font-size:18px !important;
+}
+.high-contrast body, .high-contrast .container{background:#000 !important;color:#fff !important}
+.high-contrast .container{background:#000;padding:20px;border:none;box-shadow:none}
+.high-contrast h1, .high-contrast h2, .high-contrast h3, .high-contrast .kicker{color:var(--yellow) !important}
+.high-contrast .card{background:#000;border:2px solid #FFD43B;color:#fff !important}
+.high-contrast .btn{background:#000;border:2px solid #FFD43B;color:#FFD43B;font-weight:700}
+.high-contrast .btn.primary{background:#FFD43B;color:#000}
+.high-contrast .btn:focus{outline:4px solid #FFD43B;outline-offset:4px}
+.high-contrast input, .high-contrast select, .high-contrast textarea{background:#000;color:#fff;border:2px solid #FFD43B;padding:12px;font-size:1.05rem}
+.high-contrast .access-menu, .high-contrast .help-modal .help-inner{background:#000;border:2px solid #FFD43B;color:#fff}
+.high-contrast .access-menu .btn, .high-contrast .help-modal .help-inner .btn{color:#FFD43B;background:#000;border-color:#FFD43B}
+.high-contrast .help-modal{background:rgba(0,0,0,0.9)}
+.high-contrast .map-container{border:3px solid #FFD43B}
+.high-contrast .vehicle-card{background:#000;border:2px solid #FFD43B}
+.high-contrast .vehicle-card.selected{background:#FFD43B;color:#000;border-color:#FFD43B}
+.high-contrast .price{color:#FFD43B}
+.high-contrast .flash{background:#000;color:#FFD43B;border:2px solid #FFD43B}
+.high-contrast .big-cta{background:#FFD43B;color:#000}
+.high-contrast .muted{color:#fff}
+.high-contrast .help-modal .help-inner{padding:20px}
+
+.help-modal{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;z-index:9999}
+.help-modal .help-inner{background:#071428;padding:20px;border-radius:10px;max-width:520px;color:#fff}
+.ui-toolbar{display:flex;gap:8px;align-items:center}
+.assigned-marker div, .dest-marker div, .request-marker div{font-weight:700}
+
+/* Map marker icons: clearer, consistent shapes */
+.driver-marker div, .self-marker div{font-size:14px;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px}
+.driver-marker div{background:#111827;color:#fff;padding:8px;box-shadow:0 6px 16px rgba(0,0,0,0.5)}
+.self-marker div{background:#10B981;color:#fff;padding:8px;box-shadow:0 6px 16px rgba(0,0,0,0.5)}
+.assigned-marker div{background:#DC2626;color:#fff;padding:8px;border-radius:8px;box-shadow:0 6px 16px rgba(0,0,0,0.45)}
+.dest-marker div{background:#2563EB;color:#fff;padding:8px;border-radius:8px;box-shadow:0 6px 16px rgba(0,0,0,0.35)}
+.marker-label{background:rgba(0,0,0,0.7);color:#FFD43B;padding:4px 8px;border-radius:6px;font-weight:800;border:1px solid rgba(255,212,59,0.12)}
+.map-legend{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,0.9);padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);font-size:13px;color:#111;z-index:1000}
+
+/* access menu */
+.access-menu{background:#071428;border:1px solid rgba(255,255,255,0.04);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,0.6)}
+.access-menu .btn{display:block;width:100%;text-align:left}
+
+/* Make prominent header/action buttons (Accessibility, Logout) more visible */
+.header-action, .access-menu .btn, .topbar .btn{
+  background: #fff; /* light background for contrast */
+  color: #0b1220; /* dark text for legibility */
+  border: 2px solid rgba(0,0,0,0.08);
+  padding: 10px 16px;
+  font-size: 16px; /* match other buttons */
+  font-weight: 700;
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(16,24,40,0.06);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.access-menu .btn{width:auto;text-align:center}
+.header-action:hover, .access-menu .btn:hover, .topbar .btn:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(16,24,40,0.10);
+}
+.header-action:focus, .access-menu .btn:focus, .topbar .btn:focus{
+  outline:3px solid rgba(255,204,0,0.14);
+  outline-offset:4px;
+}
+
+/* driver car icons */
+.driver-marker div, .self-marker div{font-size:14px}

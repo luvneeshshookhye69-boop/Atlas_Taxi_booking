@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ALTS TAXI BOOKING - Login</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="theme-dark auth-page">
+  <button class="top-slogan" id="topSlogan" aria-label="ALTS TAXI BOOKING" title="Click to change slogan style">
+    <span class="slogan-word">ALTS</span>
+    <span class="slogan-word">TAXI</span>
+    <span class="slogan-word">BOOKING</span>
+  </button>
+
+  <div class="container auth-shell">
+    <div class="auth-card">
+      <img src="/static/images/logo.svg" alt="ALTS logo" class="logo">
+      <h1 style="margin-top:6px">Welcome back</h1>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, msg in messages %}
+            <div class="flash {{ category }}">{{ msg }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+      <form method="post" action="/login">
+        <label>Username or Email</label>
+        <input name="username" required>
+        <label>Password</label>
+        <input name="password" type="password" required>
+        <button type="submit" class="btn primary">Sign in</button>
+      </form>
+      <p style="margin-top:12px">Don't have account? <a href="/register">Register</a></p>
+    </div>
+
+    <div class="auth-hero">
+      <p>Your reliable local taxi platform — book rides, track drivers, and manage trips with ease. Safe payments, fast pickups.</p>
+      <img src="/static/images/taxi.svg" class="hero-illustration" alt="Taxi illustration">
+      
+    </div>
+  </div>
+    <script src="/static/js/top_slogan.js" defer></script>
+</body>
+</html>

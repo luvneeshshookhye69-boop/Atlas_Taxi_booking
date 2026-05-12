@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin - Bookings</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  </head>
+<body class="theme-dark">
+  <div class="container admin-shell">
+    <aside class="admin-sidebar">
+      <h2>TaxiBook</h2>
+      <nav class="admin-nav">
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/admin/users">Users</a>
+        <a href="/admin/drivers">Drivers</a>
+        <a href="/admin/bookings">Bookings</a>
+      </nav>
+      <div style="position:absolute;bottom:20px;left:24px;right:24px">
+        <a href="/logout" class="btn">Logout</a>
+      </div>
+    </aside>
+    <main class="admin-main">
+      <h1>Bookings</h1>
+      <div class="card" style="margin-top:12px">
+        <table style="width:100%">
+          <thead><tr><th>ID</th><th>Passenger</th><th>Pickup</th><th>Destination</th><th>Fare</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            {% for b in bookings %}
+            <tr>
+              <td>{{ b.id }}</td>
+              <td>{{ b.passenger_id }}</td>
+              <td>{{ b.pickup }}</td>
+              <td>{{ b.destination }}</td>
+              <td>{{ b.fare }} MUR</td>
+              <td>{{ b.status }}</td>
+              <td>
+                <form method="post" action="/admin/bookings/{{ b.id }}/delete" style="display:inline">
+                  <button class="btn">Delete</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

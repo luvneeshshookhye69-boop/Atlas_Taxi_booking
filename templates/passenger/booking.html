@@ -1,0 +1,219 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Book a Ride</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css" />
+  <script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.min.js"></script>
+</head>
+<body class="passenger">
+  <div class="container">
+    <header class="passenger-top" style="display:flex;justify-content:space-between;align-items:center">
+      <div style="display:flex;gap:12px;align-items:center">
+        <button id="hamburgerBtnBooking" class="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+        <img src="/static/images/logo.svg" class="logo"><a href="/passenger/dashboard" class="btn">Back</a></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <div style="position:relative">
+          <button id="access_btn" class="btn">Accessibility ▾</button>
+          <div id="access_menu" class="access-menu" style="display:none;position:absolute;right:0;top:48px;z-index:50">
+            <div style="padding:10px;min-width:220px;">
+              <div style="margin-bottom:8px"><strong>Accessibility</strong></div>
+                <div style="display:flex;gap:6px;margin-bottom:8px">
+                <select id="lang_select" class="promo-input" style="width:140px">
+                  <option value="en">English</option>
+                  <option value="fr">Français</option>
+                  <option value="es">Español</option>
+                  <option value="pt">Português</option>
+                  <option value="ar">العربية</option>
+                </select>
+              </div>
+              
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <button id="colorblind_btn" class="btn">Color-blind</button>
+                <button id="readaloud_btn" class="btn ghost">Read Aloud</button>
+                <button id="voice_btn" class="btn">Voice Booking</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div><button id="help_btn" class="btn header-action">Help</button></div>
+        <div><a href="/logout" class="btn">Logout</a></div>
+      </div>
+    </header>
+
+    <nav id="passengerMenu" class="passenger-menu" aria-hidden="true">
+      <div class="menu-inner">
+        <!-- Home removed per request -->
+        <a href="javascript:void(0)" data-route="/about" class="menu-item">About</a>
+        <a href="javascript:void(0)" data-route="/about#why" class="menu-item">Why choose us</a>
+        <a href="javascript:void(0)" data-route="/reviews" class="menu-item">Client reviews</a>
+        <a href="javascript:void(0)" data-route="/services" class="menu-item">Services / Features</a>
+        <a href="/passenger/booking" class="menu-item" data-route="/passenger/booking">New booking</a>
+        <a href="/passenger/dashboard" class="menu-item" data-route="/passenger/dashboard">My booking</a>
+        <a href="javascript:void(0)" data-route="/contact" class="menu-item">Contact</a>
+      </div>
+    </nav>
+      <div id="menuOverlay" class="menu-overlay" aria-hidden="true"></div>
+    <h2>New Booking</h2>
+    <h3>Map (Mauritius)</h3>
+    <div class="booking-layout">
+      <div class="booking-map card map-container">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px">
+          <div class="kicker">Interactive Map</div>
+          <div class="muted">5 drivers nearby</div>
+        </div>
+        <div id="map_passenger" style="height:560px"></div>
+      </div>
+
+      <aside class="booking-panel card">
+        <h3>Book Your Ride</h3>
+        <form method="post" action="/passenger/booking">
+          <div class="row">
+            <div class="col">
+              <label class="kicker">Pickup</label>
+              <input id="pickup_input" name="pickup" required>
+              <input type="hidden" id="pickup_lat" name="pickup_lat">
+              <input type="hidden" id="pickup_lng" name="pickup_lng">
+            </div>
+            <div class="col">
+              <label class="kicker">Destination</label>
+              <input id="dest_input" name="destination" required>
+              <input type="hidden" id="dest_lat" name="dest_lat">
+              <input type="hidden" id="dest_lng" name="dest_lng">
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col">
+              <label class="kicker">Date & Time</label>
+              <input type="datetime-local" name="ride_datetime" id="ride_datetime">
+            </div>
+            <div class="col">
+              <label class="kicker">Distance (km)</label>
+              <div class="card small" style="padding:12px 10px"><span id="est_distance">0.00</span> km</div>
+              <input id="distance_input" name="distance" type="hidden" value="0">
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col">
+              <label class="kicker">Your Name</label>
+              <input id="passenger_name" name="passenger_name" placeholder="Full name">
+            </div>
+            <div class="col">
+              <label class="kicker">Phone Number</label>
+              <input id="passenger_phone" name="passenger_phone" placeholder="5">
+            </div>
+          </div>
+
+          <div class="card small" style="margin-top:10px">
+            <div>Estimated Distance: <span id="est_distance">0.00</span> km</div>
+            <div>Estimated Time: <span id="est_time">0</span> minutes</div>
+            <div>Estimated Fare: <span id="est_fare" class="price">0.00 MUR</span></div>
+          </div>
+          <h4 class="kicker" style="margin-top:12px">Select Service</h4>
+          <div class="service-cards" style="display:flex;gap:10px;margin-bottom:10px">
+            <div class="service-card" data-service="Economy" style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);cursor:pointer;text-align:center">Economy<br><small class="muted">Lowest fares</small></div>
+            <div class="service-card selected" data-service="Standard" style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);cursor:pointer;text-align:center">Standard<br><small class="muted">Balanced price & comfort</small></div>
+            <div class="service-card" data-service="Premium" style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);cursor:pointer;text-align:center">Premium<br><small class="muted">Better cars</small></div>
+            <div class="service-card" data-service="VIP" style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);cursor:pointer;text-align:center">VIP Transfer<br><small class="muted">Luxury & meet-and-greet</small></div>
+            <div class="service-card" data-service="Airport" style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);cursor:pointer;text-align:center">Airport Transfer<br><small class="muted">Flight tracking</small></div>
+          </div>
+
+          <h4 class="kicker" style="margin-top:6px">Select Vehicle Type</h4>
+          <div class="vehicle-cards">
+            <div class="vehicle-card selected" data-type="Sedan" data-base="15.5">
+              <div>🚗</div>
+              <div>Sedan</div>
+              <div class="small muted">4 seats • <span class="price">15.50 MUR</span></div>
+            </div>
+            <div class="vehicle-card" data-type="SUV" data-base="22.0">
+              <div>🚙</div>
+              <div>SUV</div>
+              <div class="small muted">6 seats • <span class="price">22.00 MUR</span></div>
+            </div>
+            <div class="vehicle-card" data-type="Luxury" data-base="35.0">
+              <div>🚘</div>
+              <div>Luxury</div>
+              <div class="small muted">4 seats • <span class="price">35.00 MUR</span></div>
+            </div>
+          </div>
+
+          <label class="kicker" style="margin-top:12px">Payment Method</label>
+          <select name="payment_method" id="payment_method">
+            <option value="Card">Pay by Card</option>
+            <option value="FaceToFace">Face to face (Cash)</option>
+          </select>
+          <div id="card_fields" style="display:none;margin-top:10px" aria-hidden="true">
+            <label class="kicker">Card Details</label>
+            <div class="row">
+              <div class="col">
+                <input id="card_number" name="card_number" class="promo-input" placeholder="Card number (1234 5678 9012 3456)" inputmode="numeric" maxlength="19" autocomplete="cc-number">
+              </div>
+              <div class="col" style="display:flex;gap:8px">
+                <input id="card_expiry" name="card_expiry" class="promo-input" placeholder="MM/YY" style="flex:1" autocomplete="cc-exp">
+                <input id="card_cvv" name="card_cvv" class="promo-input" placeholder="CVV" inputmode="numeric" maxlength="4" style="width:90px" autocomplete="cc-csc">
+              </div>
+            </div>
+            <div class="small muted">We only store card tail for demo purposes. Do not use real cards in this demo.</div>
+          </div>
+          <div class="payment-row" style="margin-top:8px">
+            <input class="promo-input" placeholder="Enter promo code">
+            <button type="button" class="btn ghost">Apply</button>
+          </div>
+
+          <input id="service_select" name="service" value="Standard" style="display:none">
+          <input id="car_type_select_hidden" name="car_type" type="hidden" value="Sedan">
+
+          <script>
+            // wire service card clicks to the hidden service input and update fare
+            (function(){
+              function setService(sel){
+                document.getElementById('service_select').value = sel;
+                // visual
+                document.querySelectorAll('.service-card').forEach(function(c){ c.classList.remove('selected'); });
+                var el = document.querySelector('.service-card[data-service="'+sel+'"]');
+                if(el) el.classList.add('selected');
+                // trigger fare recalculation if map script loaded
+                try{ if(typeof window.updatePassengerFields === 'function') window.updatePassengerFields(); else if(typeof updateFields === 'function') updateFields(); }catch(e){}
+              }
+              document.querySelectorAll('.service-card').forEach(function(card){
+                card.addEventListener('click', function(){ setService(card.getAttribute('data-service')); });
+              });
+            })();
+          </script>
+
+          <div style="margin-top:14px">
+            <button type="submit" class="big-cta">Book Ride Now</button>
+          </div>
+        </form>
+      </aside>
+    </div>
+    <script>
+      (function(){
+        var pm = document.getElementById('payment_method');
+        var cardFields = document.getElementById('card_fields');
+        function toggleCard(){
+          if(!pm || !cardFields) return;
+          if(pm.value === 'Card'){
+            cardFields.style.display = 'block';
+            cardFields.setAttribute('aria-hidden','false');
+          } else {
+            cardFields.style.display = 'none';
+            cardFields.setAttribute('aria-hidden','true');
+          }
+        }
+        if(pm){ pm.addEventListener('change', toggleCard); }
+        document.addEventListener('DOMContentLoaded', toggleCard);
+      })();
+    </script>
+    <script src="/static/js/hamburger.js"></script>
+    <script src="/static/js/map.js"></script>
+    <script src="/static/js/passenger_access.js"></script>
+  </div>
+</body>
+</html>

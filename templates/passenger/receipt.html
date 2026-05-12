@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Receipt</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="passenger">
+  <div class="container">
+    <header style="display:flex;justify-content:space-between;align-items:center">
+      <div style="display:flex;gap:12px;align-items:center"><img src="/static/images/logo.svg" class="logo"><a href="/passenger/dashboard" class="btn">Back</a></div>
+      <div><a href="/logout" class="btn">Logout</a></div>
+    </header>
+    <h2>Booking Receipt</h2>
+    <div class="card" style="padding:18px;max-width:720px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div>
+          <h3>Trip</h3>
+          <p><strong>Pickup:</strong> {{ booking.pickup }}</p>
+          <p><strong>Destination:</strong> {{ booking.destination }}</p>
+          <p><strong>Scheduled for:</strong> {% if booking.scheduled_at %}{{ booking.scheduled_at.strftime('%Y-%m-%d %H:%M') }}{% else %}ASAP{% endif %}</p>
+        </div>
+        <div style="text-align:right">
+          <h3>Summary</h3>
+          <p><strong>Service:</strong> {{ booking.service }}</p>
+          <p><strong>Car type:</strong> {{ booking.car_type }}</p>
+          <p><strong>Fare:</strong> {{ booking.fare }} MUR</p>
+          <p><strong>Status:</strong> {{ booking.status }}</p>
+        </div>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:12px;align-items:center">
+        <button onclick="window.print()" class="btn">Print Receipt</button>
+        <a href="/passenger/dashboard" class="btn ghost">Back to Bookings</a>
+      </div>
+
+      <hr style="margin:14px 0">
+
+      <div>
+        <h4>Rate this trip</h4>
+        {% if booking.rating %}
+          <p>Your rating: {{ booking.rating }} / 5</p>
+          {% if booking.review %}<p>Review: {{ booking.review }}</p>{% endif %}
+        {% else %}
+          <form method="post" action="/passenger/rate/{{ booking.id }}">
+            <label>Rating</label>
+            <select name="rating">
+              <option value="5">5 - Excellent</option>
+              <option value="4">4 - Good</option>
+              <option value="3">3 - Okay</option>
+              <option value="2">2 - Poor</option>
+              <option value="1">1 - Terrible</option>
+            </select>
+            <div style="margin-top:8px">
+              <label>Review (optional)</label>
+              <textarea name="review" rows="3" style="width:100%"></textarea>
+            </div>
+            <div style="margin-top:8px"><button type="submit" class="btn">Submit Rating</button></div>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</body>
+</html>

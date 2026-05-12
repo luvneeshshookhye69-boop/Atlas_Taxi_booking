@@ -1,0 +1,103 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="theme-dark">
+  <div class="container admin-shell">
+    <aside class="admin-sidebar">
+      <h2>TaxiBook</h2>
+      <div class="kicker muted">Admin Panel</div>
+      <nav class="admin-nav">
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/admin/users">Users</a>
+        <a href="/admin/drivers">Drivers</a>
+        <a href="/admin/bookings">Bookings</a>
+        <a href="/admin/payments">Payments</a>
+        <a href="/admin/analytics">Analytics</a>
+        <a href="/admin/settings">Settings</a>
+      </nav>
+      <!-- moved logout to top-right in main area -->
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-top" style="display:flex;justify-content:space-between;align-items:center">
+        <h1>Dashboard Overview</h1>
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="small muted">Admin</div>
+          <a href="/logout" class="btn" style="background:#10B981;color:#fff;border:none">Logout</a>
+        </div>
+      </div>
+      <div class="metric-cards">
+        <div class="metric">
+          <div class="small muted">Total Users</div>
+          <div style="font-size:28px;font-weight:700">{{ total_users }}</div>
+        </div>
+        <div class="metric">
+          <div class="small muted">Active Drivers</div>
+          <div style="font-size:28px;font-weight:700">{{ active_drivers }}</div>
+        </div>
+        <div class="metric">
+          <div class="small muted">Today's Trips</div>
+          <div style="font-size:28px;font-weight:700">{{ todays_trips }}</div>
+        </div>
+        <div class="metric">
+          <div class="small muted">Revenue Today</div>
+          <div style="font-size:28px;font-weight:700">{{ revenue_today }} MUR</div>
+        </div>
+        <div class="metric">
+          <div class="small muted">Growth</div>
+          <div style="font-size:28px;font-weight:700">{{ growth }}</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:12px;margin-top:14px">
+        <div class="chart-card" style="flex:2">
+          <div class="small muted">Weekly Revenue Trend</div>
+          <canvas id="weeklyChartCanvas" width="400" height="160" style="background:#fff;border-radius:6px"></canvas>
+        </div>
+        <div class="recent-list" style="flex:1">
+          <div class="small muted">Recent Activity</div>
+          <ul style="list-style:none;padding:0;margin:8px 0">
+            {% for r in recent_activity %}
+              <li style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee"><span>{{ r.msg }}</span><span class="muted small">{{ r.time }}</span></li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-top:16px" class="card">
+        <div class="small muted">Quick Actions</div>
+        <div class="quick-actions" style="margin-top:10px">
+          <a href="/admin/drivers" class="btn">Verify Driver</a>
+          <a href="/admin/analytics" class="btn" style="background:#10B981;color:#fff;border:none">View Reports</a>
+          <a href="/admin/users" class="btn" style="background:#F59E0B;color:#fff;border:none">Manage Users</a>
+          <a href="/admin/settings" class="btn" style="background:#7C3AED;color:#fff;border:none">System Settings</a>
+          <a href="/admin/export" class="btn" style="background:#EF4444;color:#fff;border:none">Export Data</a>
+        </div>
+      </div>
+
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const weeklyData = {{ weekly_revenue|tojson }} || [];
+    const ctx = document.getElementById('weeklyChartCanvas').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+        datasets: [{
+          label: 'Revenue',
+          data: weeklyData,
+          backgroundColor: '#1976D2'
+        }]
+      },
+      options: {responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}}
+    });
+  </script>
+</body>
+</html>

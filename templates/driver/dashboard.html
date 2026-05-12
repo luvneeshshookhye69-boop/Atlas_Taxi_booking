@@ -1,0 +1,172 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Driver Dashboard</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+</head>
+<body class="theme-dark">
+  <div class="container">
+    <header class="topbar">
+      <div class="topbar-left"><img src="/static/images/logo.svg" class="logo"><h2>TaxiBook Driver</h2></div>
+      <div class="topbar-right">
+        <button id="driver_online_btn" class="btn" data-online="true">ONLINE</button>
+        <div class="driver-badge"><div class="avatar"></div><div class="small muted">Driver ID: {{ user.id }}</div></div>
+        <a href="/logout" class="btn">Logout</a>
+      </div>
+    </header>
+
+    <div style="margin-top:12px">
+      <div class="row driver-stats">
+        <div class="col card stat-tile tile-1">
+          <div class="small muted">Today's Trips <span class="delta positive">+3</span></div>
+          <div class="stat-value">{{ todays_trips }}</div>
+        </div>
+        <div class="col card stat-tile tile-2">
+          <div class="small muted">Today's Earnings <span class="delta positive">+{{ todays_earnings_delta or '0' }}</span></div>
+          <div class="stat-value">{{ todays_earnings }} MUR</div>
+        </div>
+        <div class="col card stat-tile tile-3">
+          <div class="small muted">Pending / Current Earnings</div>
+          <div class="stat-value">{{ pending_earnings }} MUR</div>
+        </div>
+        <div class="col card stat-tile tile-4">
+          <div class="small muted">Average Rating <span class="small muted">{{ avg_rating_count or '' }}</span></div>
+          <div class="stat-value">{{ avg_rating }} ★</div>
+        </div>
+        <div class="col card stat-tile tile-5">
+          <div class="small muted">Online Time</div>
+          <div class="stat-value">{{ online_time_hours }}h</div>
+        </div>
+        <div class="col card stat-tile tile-6">
+          <div class="small muted">Acceptance</div>
+          <div class="stat-value">{{ acceptance }}%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:14px;align-items:start">
+      <div class="col" style="flex:1">
+        <div class="card map-container booking-map" style="min-height:520px;padding:8px">
+          <div style="display:flex;justify-content:center;align-items:center;height:100%">
+            <div id="map_driver" style="height:480px;width:100%"></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="col" style="width:420px">
+        <div class="card">
+          <h3 class="kicker">Current Trip</h3>
+          {% if current_trip %}
+            <div style="margin-bottom:8px"><strong>Pickup:</strong> {{ current_trip.pickup }}</div>
+            <div style="margin-bottom:8px"><strong>Drop-off:</strong> {{ current_trip.destination }}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div class="small muted">Fare</div>
+              <div style="font-weight:700">{{ current_trip.fare }} MUR</div>
+            </div>
+            <div class="small muted" style="margin-top:8px">Passenger: {{ current_trip.passenger_name or '—' }} {% if current_trip.passenger_avg_rating %} • {{ current_trip.passenger_avg_rating }} ★{% endif %}</div>
+          {% else %}
+            <div class="muted">No active trip</div>
+          {% endif %}
+        </div>
+        <div class="card">
+          <h3 class="kicker">Nearby Ride Requests ({{ nearby_requests|length }})</h3>
+            <div>
+            {% for r in nearby_requests %}
+            <div class="request-item">
+              <div style="display:flex;justify-content:space-between"><strong>New Ride Request</strong><span class="small muted">{{ ( (r.pickup_lat and r.pickup_lng) and ( ( (r.pickup_lat-20.3484)**2 + (r.pickup_lng-57.5522)**2 )**0.5 ) or '' ) }}</span></div>
+              <div class="small muted" style="margin-top:6px"><strong>Pickup:</strong> {{ r.pickup }}</div>
+              <div class="small muted"><strong>Drop-off:</strong> {{ r.destination }}</div>
+              <div class="actions">
+                <div class="left">
+                  <form method="post" action="/driver/decline_booking/{{ r.id }}">
+                    <button type="submit" class="btn decline">Decline</button>
+                  </form>
+                </div>
+                <div class="right">
+                  <form method="post" action="/driver/accept_booking/{{ r.id }}">
+                    <button type="submit" class="btn accept">Accept - {{ r.fare }} MUR</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+            {% else %}
+            <div class="muted">No nearby requests.</div>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="card" style="margin-top:12px">
+          <h3 class="kicker">Assigned Rides ({{ assigned_rides|length }})</h3>
+          <div>
+            {% for a in assigned_rides %}
+              <div class="request-item">
+                <div style="display:flex;justify-content:space-between"><strong>Assigned Ride</strong><span class="small muted">{{ a.status }}</span></div>
+                <div class="small muted" style="margin-top:6px"><strong>Pickup:</strong> {{ a.pickup }}</div>
+                <div class="small muted"><strong>Drop-off:</strong> {{ a.destination }}</div>
+                <div class="actions">
+                  <div class="left">
+                    <form method="post" action="/driver/arrive/{{ a.id }}">
+                      <button type="submit" class="btn decline">Arrived — notify passenger</button>
+                    </form>
+                  </div>
+                  <div class="right">
+                    <form method="post" action="/driver/accept_booking/{{ a.id }}">
+                      <button type="submit" class="btn accept">Re-Accept</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            {% else %}
+              <div class="muted">No assigned rides.</div>
+            {% endfor %}
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script>
+      // expose nearby requests to map.js
+      window.DRIVER_REQUESTS = [
+        {% for r in nearby_requests %}
+        {id: {{ r.id }}, pickup: {{ r.pickup|tojson }}, pickup_lat: {{ r.pickup_lat or 'null' }}, pickup_lng: {{ r.pickup_lng or 'null' }}, fare: {{ r.fare }} },
+        {% endfor %}
+      ];
+    </script>
+    <script>
+      // expose assigned rides (accepted/on_trip/arrived) with passenger rating metadata
+      window.ASSIGNED_RIDES = {{ assigned_rides_data|tojson }};
+    </script>
+    <script src="/static/js/map.js"></script>
+    <script>
+      (function(){
+        var btn = document.getElementById('driver_online_btn');
+        if(!btn) return;
+        function setState(on){
+          btn.dataset.online = on ? 'true' : 'false';
+          btn.textContent = on ? 'ONLINE' : 'OFFLINE';
+          btn.style.background = on ? '#10B981' : '#374151';
+          btn.style.color = on ? '#fff' : '#fff';
+        }
+        btn.addEventListener('click', function(){
+          var currently = btn.dataset.online === 'true';
+          var next = !currently;
+          fetch('/driver/toggle_online', {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({online: next})
+          }).then(function(res){ return res.json() }).then(function(js){
+            if(js && js.ok){ setState(!!js.online); }
+          }).catch(function(err){
+            console.warn('Toggle failed', err);
+            // optimistic toggle
+            setState(next);
+          });
+        });
+      })();
+    </script>
+  </div>
+  </body>
+</html>

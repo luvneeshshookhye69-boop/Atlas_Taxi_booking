@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin - Users</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  </head>
+<body class="theme-dark">
+  <div class="container admin-shell">
+    <aside class="admin-sidebar">
+      <h2>TaxiBook</h2>
+      <nav class="admin-nav">
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/admin/users">Users</a>
+        <a href="/admin/drivers">Drivers</a>
+        <a href="/admin/bookings">Bookings</a>
+      </nav>
+      <div style="position:absolute;bottom:20px;left:24px;right:24px">
+        <a href="/logout" class="btn">Logout</a>
+      </div>
+    </aside>
+    <main class="admin-main">
+      <h1>Users</h1>
+      <a href="/admin/users/new" class="btn primary">+ New User</a>
+      <div class="card" style="margin-top:12px">
+        <table style="width:100%">
+          <thead><tr><th>ID</th><th>Username</th><th>Email</th><th>Role</th><th>Actions</th></tr></thead>
+          <tbody>
+            {% for u in users %}
+            <tr>
+              <td>{{ u.id }}</td>
+              <td>{{ u.username }}</td>
+              <td>{{ u.email }}</td>
+              <td>{{ u.role }}</td>
+              <td>
+                <a href="/admin/users/{{ u.id }}/edit" class="btn ghost">Edit</a>
+                <form method="post" action="/admin/users/{{ u.id }}/delete" style="display:inline">
+                  <button class="btn" type="submit">Delete</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

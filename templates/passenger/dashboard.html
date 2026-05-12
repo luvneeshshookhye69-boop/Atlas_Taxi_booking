@@ -1,0 +1,87 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Passenger Dashboard</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="passenger">
+  <div class="container">
+    <header class="passenger-top" style="display:flex;justify-content:space-between;align-items:center">
+      <div style="display:flex;gap:12px;align-items:center">
+        <button id="hamburgerBtn" class="hamburger" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+        <img src="/static/images/logo.svg" class="logo">
+      </div>
+      <div style="display:flex;gap:8px;align-items:center"><a href="/passenger/booking" class="btn primary">New Booking</a></div>
+    </header>
+
+    <nav id="passengerMenu" class="passenger-menu" aria-hidden="true">
+      <div class="menu-inner">
+        <!-- Home removed per request -->
+        <a href="javascript:void(0)" data-route="/about" class="menu-item">About</a>
+        <a href="javascript:void(0)" data-route="/about#why" class="menu-item">Why choose us</a>
+        <a href="javascript:void(0)" data-route="/reviews" class="menu-item">Client reviews</a>
+        <a href="javascript:void(0)" data-route="/services" class="menu-item">Services / Features</a>
+        <a href="/passenger/booking" class="menu-item" data-route="/passenger/booking">New booking</a>
+        <a href="/passenger/dashboard" class="menu-item" data-route="/passenger/dashboard">My booking</a>
+        <a href="javascript:void(0)" data-route="/contact" class="menu-item">Contact</a>
+      </div>
+    </nav>
+      <div id="menuOverlay" class="menu-overlay" aria-hidden="true"></div>
+    <main>
+      <h3>Your Bookings</h3>
+      <ul>
+        {% for b in bookings %}
+          <li class="card" style="margin-bottom:10px;padding:12px">
+            <div style="display:flex;justify-content:space-between">
+              <div>
+                <strong>{{ b.timestamp.strftime('%Y-%m-%d %H:%M') }}</strong><br>
+                {{ b.pickup }} → {{ b.destination }}<br>
+                <small class="muted">{{ b.service }} • {{ b.car_type }}</small>
+              </div>
+              <div style="text-align:right">
+                <div><strong>{{ b.fare }} MUR</strong></div>
+                <div class="small muted">{{ b.status }}</div>
+                <div style="margin-top:6px">
+                  <a href="/passenger/receipt/{{ b.id }}" class="btn">View Receipt</a>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:8px">
+              {% if b.status == 'arrived' %}
+                <div class="flash success">Driver has arrived — please meet at pickup point.</div>
+              {% endif %}
+              {% if b.status not in ['cancelled','completed'] %}
+                <form method="post" action="/passenger/cancel/{{ b.id }}" style="margin-top:8px">
+                  <button type="submit" class="btn ghost">Cancel Booking</button>
+                </form>
+              {% endif %}
+              {% if b.rating %}
+                <div>Rating: {{ b.rating }} / 5 {% if b.review %} — "{{ b.review }}"{% endif %}</div>
+              {% else %}
+                <form method="post" action="/passenger/rate/{{ b.id }}" style="display:flex;gap:8px;align-items:center">
+                  <select name="rating">
+                    <option value="5">5</option>
+                    <option value="4">4</option>
+                    <option value="3">3</option>
+                    <option value="2">2</option>
+                    <option value="1">1</option>
+                  </select>
+                  <input name="review" placeholder="Optional review" class="promo-input">
+                  <button type="submit" class="btn small">Rate</button>
+                </form>
+              {% endif %}
+            </div>
+          </li>
+        {% else %}
+          <li>No bookings yet.</li>
+        {% endfor %}
+      </ul>
+    </main>
+  </div>
+  <script src="/static/js/hamburger.js"></script>
+</body>
+</html>
